@@ -19,11 +19,10 @@ export default {
    <div class="cmd__line" data-cmd-panel="unix"><span class="cmd__os">macOS · Linux</span><span class="cmd__prompt" aria-hidden="true">»</span><code>curl -fsSL ${SITE.url}/install.sh | sh</code><button class="copy" type="button" data-copy aria-label="Copy the macOS and Linux install command">${icon('copy')}<span>Copy</span></button></div>
    <div class="cmd__line" data-cmd-panel="windows"><span class="cmd__os">Windows</span><span class="cmd__prompt" aria-hidden="true">»</span><code>irm ${SITE.url}/install.ps1 | iex</code><button class="copy" type="button" data-copy aria-label="Copy the Windows install command">${icon('copy')}<span>Copy</span></button></div>
   </div>
-  <figure class="shell-capture hero-film" data-film data-film-autoplay>
-   <video width="1600" height="1086" data-src="./assets/films/nus-browser-hero-web.mp4" data-poster-desktop="./assets/films/nus-browser-hero-poster.png" poster="./assets/films/nus-browser-hero-poster.png" autoplay muted loop playsinline preload="none" aria-label="A real nus browser workflow: click the Hello World counter, find text in the page, open its source beside it, and keep the page for later."></video>
-   <div class="hero-film__controls"><button class="film-toggle" type="button" data-film-toggle data-play-label="Play demo" hidden aria-pressed="false">Play demo</button></div>
-   <p class="film-error sr-only" data-film-error hidden role="status">The demo could not start automatically. Select Play demo to try again.</p>
+  <figure class="shell-capture">
+   <a href="./assets/films/nus-orbit.png"><img src="./assets/films/nus-orbit.png" width="2640" height="1356" fetchpriority="high" alt="A Clifford attractor in the nus browser beside a terminal histogram of step lengths. The sidebar tracks four simulated agents."></a>
   </figure>
+  <p class="shell-demo"><a href="./assets/films/nus-browser-hero-web.mp4">Watch the browser demo (14 s)</a></p>
  </div>
 </section>
 

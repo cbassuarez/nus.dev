@@ -52,17 +52,10 @@ rebuilding — never the generated HTML, which is overwritten.
 
 ## Product media
 
-The homepage shows a fourteen-second native nus browser recording of an
-authored Hello World project: use the counter, Find in the page, view the
-source beside the result, and keep the page. The browser stays visible
-throughout, with the native topbar retained. The install command above it
-uses the same platform detection and Copy behavior as the download page.
-
-The muted hero autoplays and loops when visible. A compact pause control
-sits over the video; there is no caption row. Offscreen and hidden pages
-pause it, and reduced motion keeps the poster until the visitor selects
-Play. The complete desktop window keeps its natural proportions at every
-width. It is a paced demonstration, not a performance measurement.
+The homepage shows a Clifford attractor in a browser tab beside a terminal
+histogram of step lengths. Select the image to see it at full size. The
+link below it opens the fourteen-second browser recording. The install
+command above it shares platform detection and Copy with the download page.
 
 The numbered Panels tour starts with the browser and Find, then shows the
 page beside its server, source beside the page, Kept pages, Home, command
@@ -73,6 +66,7 @@ resolved by `scripts/product-media.mjs` during the build.
 
 | File in `assets/films/` | Subject |
 |---|---|
+| `nus-orbit.png` | Tiled browser and terminal tabs with four simulated agents, 2640 × 1356 |
 | `nus-browser-hero-web.mp4` | The 14-second browser workflow, 1600 × 1086 at 30 fps |
 | `nus-browser-hero-readme.gif` | The same browser workflow for README embeds, 960 × 652 at 12 fps |
 | `nus-browser-hero-poster.png` | The full native browser window, 2240 × 1520 |
@@ -85,7 +79,7 @@ resolved by `scripts/product-media.mjs` during the build.
 | `nus-hatch-project.png` | The running server and finished source checks, 1920 × 936 |
 
 `browser-features-provenance.json` records the source build, native capture
-parameters, verified states, dimensions and file hashes. These macOS
+parameters, verified states, dimensions and file hashes. The October browser and feature
 captures use isolated profiles, `NUS_SHOT_NO_HOVER=1` and disabled port
 toasts. Keep their original colors when the site theme changes. Retain
 lossless native masters and scripts with the capture work; only publication
@@ -100,7 +94,7 @@ in the app repo, which is the source of truth. `assets/css/site.css` mirrors it.
 Change the app's design doc first, then the CSS.
 
 The site follows the visitor's theme and signal color. Native product media
-keeps the app's recorded Blueprint appearance and original aspect ratio.
+keeps its captured colours and original aspect ratio.
 
 ## Docs
 

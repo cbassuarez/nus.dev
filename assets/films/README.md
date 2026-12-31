@@ -1,5 +1,21 @@
 # Real app footage
 
+## Clifford attractor
+
+`nus-orbit.png` opens at full size from the home page.
+The browser draws a Clifford attractor and the terminal plots a histogram
+of step lengths. Both use the same sequence of 2.5 million points. The
+sidebar shows four simulated agents from the `ledgerprep` test fixture.
+
+The macOS build of nus 0.0.4 captured two tiled tabs in an isolated profile
+with `NUS_SHOT`, the Catppuccin theme and chrome opacity set to 66%.
+The 2640 × 1356 export places the transparent window over a gradient
+from amber through violet to teal.
+
+SHA-256 `e66ff371c83b2bbdc67ba99dc80f0c19e908988ea532dc60576cf13a53a0348f`
+
+The link under the still opens the October browser recording.
+
 ## Browser and feature workflow · October 4, 2026
 
 `nus-browser-hero-web.mp4` is a fourteen-second, silent recording of the
@@ -13,9 +29,7 @@ Its full-resolution poster is 2240 × 1520.
 `nus-browser-hero-readme.gif` is the same workflow at 960 × 652 and 12 fps,
 with a 128-color palette, for README embeds. The continuous native master is
 840 lossless frames at 60 fps. This is a paced demonstration, not a latency
-measurement. The existing install command, muted visibility-based autoplay,
-pause control and reduced-motion poster behavior are retained, with no
-caption row beneath the hero.
+measurement.
 
 The tour leads with the browser and Find. Its native feature stills are:
 
@@ -48,12 +62,6 @@ The H.264 web export is 1600 × 1086, 30 fps, CRF 19, yuv420p and faststart;
 its full-resolution poster is 2240 × 1520. The 60-fps lossless native
 masters contain a four-second command take followed by a ten-second page
 take. This is a paced demonstration, not a latency measurement.
-
-The homepage hero autoplays muted and loops while visible. Its compact
-pause control overlays the video; there is no caption row. It pauses
-when offscreen, when the page is hidden, and when the site navigates away.
-Reduced motion shows the poster until the visitor explicitly selects Play.
-The same desktop composition keeps its original proportions on phones.
 
 The numbered tour and product guide use the same project's native stills:
 
