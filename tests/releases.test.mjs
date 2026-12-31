@@ -121,3 +121,11 @@ test('the download page offers one tile per target instead of a dropdown',()=>{
  assert.equal((html.match(/name="platform" value="[^"]+" checked/g)||[]).length,1);
  assert.equal((html.match(/data-detected hidden/g)||[]).length,TARGETS.length);
 });
+
+test('the download page starts on stable and keeps preview selectable',()=>{
+ const html=readFileSync(new URL('../download/index.html',import.meta.url),'utf8');
+ const choices=html.match(/<input\b[^>]*name="channel"[^>]*>/g);
+ assert.equal(choices.length,2);
+ assert.match(choices.find(input=>input.includes('value="stable"')),/\bchecked\b/);
+ assert.doesNotMatch(choices.find(input=>input.includes('value="preview"')),/\bchecked\b/);
+});
