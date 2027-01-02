@@ -1,0 +1,65 @@
+/* The artwork is the only color on the sheet. */
+.icon-page {
+  font:16px/1.5 -apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;
+  background:var(--paper);color:var(--ink);
+}
+.icon-page .band {display:none}
+.kit-head {
+  display:flex;justify-content:space-between;align-items:center;
+  width:min(1120px,100% - 64px);height:80px;margin:auto;
+}
+.kit-head .wordmark {font-size:32px}
+.kit-head .controls {gap:8px}
+.kit-head .iconbtn {width:40px;height:40px;border:0;border-radius:8px}
+.kit-head .iconbtn:hover {background:var(--tint);color:var(--ink)}
+.kit {
+  width:min(864px,100% - 64px);margin:auto;
+  display:grid;grid-template-columns:320px 1fr;column-gap:clamp(48px,8vw,112px);
+  align-items:start;padding-block:clamp(48px,calc(48svh - 252px),192px) 64px;
+}
+.kit-copy {min-width:0}
+.kit h1 {font-family:inherit;font-size:clamp(36px,4.2vw,52px);font-weight:500;line-height:1.08;letter-spacing:-.03em;margin:0 0 24px}
+.kit p {font-size:17px;line-height:1.55;max-width:42ch;margin:0 0 16px}
+.kit p a,.kit-controls a {color:inherit;text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--dim)}
+.kit a:hover {text-decoration-color:currentColor}
+.kit :is(a,button,select,summary):focus-visible {outline:2px solid var(--ink);outline-offset:4px}
+.kit svg {width:16px;height:16px;fill:currentColor}
+.kit .kit-download {
+  display:inline-flex;align-items:center;gap:8px;border-radius:8px;
+  margin:8px 0 12px;padding:0 20px;min-height:44px;font-size:15px;font-weight:500;
+  color:var(--paper);background:var(--ink);text-decoration:none;
+}
+.kit .kit-download:hover {opacity:.85}
+nus-specimen {display:block;min-width:0}
+.kit-sample {display:grid;place-items:center;width:min(256px,100%);aspect-ratio:1;margin:auto}
+.kit-sample img {grid-area:1/1;width:100%;height:auto}
+.kit-controls {display:flex;align-items:center;justify-content:center;gap:12px;font-size:14px}
+.kit-controls :is(button,select,a) {align-items:center;gap:4px;min-height:44px;background:none;border:0;color:inherit;font:inherit;cursor:pointer}
+.kit-controls button {width:40px;padding:0;justify-content:center}
+.kit-controls button:not([hidden]) {display:inline-flex}
+.kit-controls select {padding:0 4px}
+.kit-controls a {text-decoration:none}
+.kit-controls a:hover {text-decoration:underline}
+@supports not selector(:has(option:checked)) {
+  .kit-sample img:not([data-face="newsreader"]), .kit-controls {display:none}
+}
+.kit details {font-size:15px}
+.kit summary {width:fit-content;cursor:pointer;min-height:44px;line-height:44px;list-style:none}
+.kit summary::-webkit-details-marker {display:none}
+.kit summary::after {content:'+';margin-left:8px;font:16px var(--mono)}
+.kit details[open] summary::after {content:'−'}
+.kit summary:hover {text-decoration:underline;text-underline-offset:4px}
+.kit details p {max-width:none;font-size:15px;margin:12px 0}
+.kit code,.kit dt {font:13px/1.5 var(--mono);overflow-wrap:anywhere}
+.kit .kit-path {display:block;background:transparent;padding:0}
+.kit dl {margin:16px 0}
+.kit dl div {display:grid;grid-template-columns:96px 1fr;gap:12px;padding:12px 0;border-top:1px solid var(--rule)}
+.kit dl div:last-child {border-bottom:1px solid var(--rule)}
+.kit dd {margin:0}
+@media(max-width:760px){
+  .kit-head {width:calc(100% - 40px);height:64px}
+  .kit {width:min(416px,100% - 48px);grid-template-columns:1fr;gap:32px;padding-block:16px 40px}
+  .kit-sample {width:min(208px,100%)}
+  .kit h1 {margin-bottom:16px}
+  .kit p {font-size:16px}
+}

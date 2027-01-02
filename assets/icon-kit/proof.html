@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data: blob:; base-uri 'none'; form-action 'none'">
+<title>Icon proof · nus</title>
+<style>
+*{box-sizing:border-box}
+:root{--paper:#fff;--ink:#141414;--signal:#c8102e;color:var(--ink);background:var(--paper);font:14px/1.55 ui-monospace,"SFMono-Regular",Consolas,monospace}
+body{max-width:1176px;margin:auto;padding:clamp(16px,4vw,55px)}
+header,.tools,.swatches,.row{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+header{justify-content:space-between;border-block:3px solid;padding:10px 0}
+header b{font:italic 2.5rem/1 Georgia,serif}
+h1{font:400 clamp(38px,5vw,68px)/1.04 Georgia,serif;letter-spacing:-.04em;margin:26px 0 8px}
+p{margin:0 0 18px;max-width:80ch}
+.tools{border-block:1px solid;padding:14px 0}
+input,button,select{font:inherit;color:inherit}
+input{max-width:100%}
+input::file-selector-button,button,select{background:white;border:1.5px solid var(--ink);border-radius:0;padding:8px 12px;cursor:pointer;font:inherit}
+input::file-selector-button{background:var(--ink);color:white;margin-right:10px}
+button:disabled,select:disabled{cursor:default;opacity:.5}
+:focus-visible{outline:3px solid #1f5fbf;outline-offset:3px}
+button:enabled:hover,input::file-selector-button:hover{background:#c8102e;color:white}
+select{padding:8px}
+.tools button{margin-left:auto}
+#notice{display:block;margin:14px 0;overflow-wrap:anywhere}
+#notice.bad{color:#b00}
+.swatches{gap:0;align-items:stretch;border:1px solid}
+section{flex:1 1 360px;text-align:center;min-width:0;padding:16px 0 20px}
+section+section{background:#141414;color:#ece7da}
+h2{margin:0;font:italic 1.65rem/1.1 Georgia,serif}
+.row{justify-content:center;align-items:baseline;gap:clamp(12px,3vw,26px)}
+figure{margin:0}
+img{display:block;margin:auto;object-fit:contain;max-width:100%;height:auto;aspect-ratio:1/1}
+figcaption{font-size:12px;margin-top:5px}
+article{margin-block:14px 22px}
+article img{max-width:min(100%,256px)}
+aside{margin-top:16px}
+footer{border-top:1px solid;margin-top:20px;padding-top:10px;font-size:12px}
+body.drag .swatches{outline:4px solid var(--signal)}
+@media(max-width:720px){.tools{gap:12px}.tools button{margin-left:0}}
+</style>
+</head>
+<body>
+<header><b>nus</b><span>Standard / Icon kit</span></header>
+<main>
+<h1>Check your mark</h1>
+<p>Drop a square SVG or PNG anywhere on this page, or choose a file. Everything stays on this device.</p>
+<div class="tools">
+  <input id="file" type="file" accept=".svg,.png,image/svg+xml,image/png" aria-label="Choose an SVG or PNG">
+  <label>Signal
+    <select id="signal" disabled>
+      <option value="#c8102e">Red</option>
+      <option value="#1f5fbf">Blue</option>
+      <option value="#d9a400">Gold</option>
+      <option value="#2e7d32">Green</option>
+      <option value="#6b3fa0">Violet</option>
+      <option value="#1a7f8a">Teal</option>
+      <option value="#88c0d0">Nord</option>
+      <option value="#bd93f9">Dracula</option>
+    </select>
+  </label>
+  <button type="button" disabled>Save PNG · 1024</button>
+</div>
+<output id="notice" role="status">Newsreader · original app render</output>
+<div class="swatches">
+  <section><h2>Paper</h2></section>
+  <section><h2>Ink</h2></section>
+</div>
+<aside>
+<p>Look for a clear arch at 16 px. Follow the orbit behind the letter and across its lower edge. Both tips should stay inside the frame.</p>
+<p>Choose a kit SVG to test its signal colors. The switch changes solid <code>#c8102e</code> fills in the preview. It leaves your source file alone.</p>
+</aside>
+</main>
+<footer>Preview sizes use CSS pixels. The PNG export uses the drawing itself, with no backdrop. It does not apply the app’s 3D finish.</footer>
+<script>
+const file = document.querySelector('#file');
+const signal = document.querySelector('#signal');
+const notice = document.querySelector('#notice');
+const save = document.querySelector('button');
+const images = [];
+for (const surface of document.querySelectorAll('section')) {
+  const large = document.createElement('article');
+  const row = document.createElement('div');
+  row.className = 'row';
+  for (const size of [256, 128, 64, 32, 16]) {
+    const figure = document.createElement('figure');
+    const img = new Image(size, size);
+    img.alt = size === 256 ? 'Icon on ' + surface.querySelector('h2').textContent : '';
+    img.src = 'reference/newsreader.png';
+    images.push(img);
+    const label = document.createElement('figcaption');
+    label.textContent = size + ' px';
+    figure.append(img, label);
+    (size === 256 ? large : row).append(figure);
+  }
+  surface.append(large, row);
+}
+let loaded, preview, currentURL, revision = 0;
+const red = /(\bfill\s*=\s*["']|\bfill\s*:\s*)#c8102e\b/gi;
+function report(message, bad = false) {
+  notice.textContent = message;
+  notice.classList.toggle('bad', bad);
+}
+async function show(input, color) {
+  if (!input) return;
+  const id = ++revision;
+  save.disabled = signal.disabled = true;
+  let url;
+  try {
+    const svg = /\.svg$/i.test(input.name);
+    if (!svg && !/\.png$/i.test(input.name)) throw Error('Choose an SVG or PNG.');
+    const source = svg ? await input.text() : '';
+    const edited = source.replace(red, '$1' + color);
+    const blob = svg ? new Blob([edited], {type:'image/svg+xml'}) : input;
+    // Keep artwork in an image resource. Never insert a selected SVG into this document.
+    url = URL.createObjectURL(blob);
+    const img = new Image();
+    img.src = url;
+    await img.decode();
+    if (id !== revision) return;
+    if (!img.naturalWidth || img.naturalWidth !== img.naturalHeight) throw Error('Use a square artboard so the icon fits without stretching.');
+    if (currentURL) URL.revokeObjectURL(currentURL);
+    currentURL = url;
+    for (const image of images) image.src = url;
+    loaded = input;
+    preview = img;
+    signal.value = color;
+    signal.disabled = !source.match(red);
+    save.disabled = false;
+    report(input.name + ' · ' + (svg ? 'vector' : img.naturalWidth + ' × ' + img.naturalHeight + ' px') +
+      (signal.disabled ? ' · original colors' : ' · signal ' + color));
+  } catch (e) {
+    if (id !== revision) return;
+    report((e.name === 'EncodingError' ? 'Could not read that image.' : e.message) + ' The previous preview remains visible.', true);
+  } finally {
+    if (url && currentURL !== url) URL.revokeObjectURL(url);
+  }
+}
+file.onchange = () => { show(file.files[0], '#c8102e'); };
+window.addEventListener('dragover', event => { event.preventDefault(); document.body.classList.add('drag'); });
+window.addEventListener('dragleave', () => document.body.classList.remove('drag'));
+window.addEventListener('drop', event => {
+  event.preventDefault();
+  document.body.classList.remove('drag');
+  file.value = '';
+  show(event.dataTransfer.files[0], '#c8102e');
+});
+signal.onchange = () => show(loaded, signal.value);
+save.onclick = () => {
+  const canvas = document.createElement('canvas');
+  canvas.width = canvas.height = 1024;
+  try {
+    canvas.getContext('2d').drawImage(preview, 0, 0, 1024, 1024);
+    const a = document.createElement('a');
+    a.download = 'preview.png';
+    a.href = canvas.toDataURL('image/png');
+    a.click();
+  } catch {
+    report('Unable to export. Embed all artwork and convert type to paths first.', true);
+  }
+};
+</script>
+</body>
+</html>
